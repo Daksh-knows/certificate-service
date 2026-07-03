@@ -1,0 +1,103 @@
+{
+  "name": "default",
+  "background": "background.png",
+  "canvas": { "width_px": 2092, "height_px": 1449, "pdf_width_mm": 297 },
+  "fonts": [
+    { "name": "Poppins", "file": "fonts/Poppins-Regular.ttf" },
+    { "name": "Poppins-Bold", "file": "fonts/Poppins-Bold.ttf" },
+    { "name": "DroidSerif", "file": "fonts/DroidSerif-Regular.ttf" }
+  ],
+  "elements": [
+    {
+      "id": "title",
+      "type": "text",
+      "text": "C E R T I F I C A T E",
+      "font": "Poppins-Bold",
+      "font_size_px": 130,
+      "color": "#2d8a4e",
+      "align": "center",
+      "x_px": 1046,
+      "y_px": 407
+    },
+    {
+      "id": "subtitle",
+      "type": "text",
+      "text": "OF COMPLETION",
+      "font": "Poppins",
+      "font_size_px": 55,
+      "color": "#4AC84A",
+      "align": "center",
+      "x_px": 1046,
+      "y_px": 479,
+      "letter_spacing_px": 2
+    },
+    {
+      "id": "presented_to",
+      "type": "text",
+      "text": "This certificate is proudly presented to",
+      "font": "Poppins",
+      "font_size_px": 34,
+      "color": "#3a3a3a",
+      "align": "center",
+      "x_px": 1046,
+      "y_px": 574
+    },
+    {
+      "id": "name",
+      "type": "text",
+      "text": "{student_name}",
+      "transform": "upper",
+      "font": "DroidSerif",
+      "font_size_px": 80,
+      "color": "#1a1a1a",
+      "align": "center",
+      "x_px": 1046,
+      "y_px": 714
+    },
+    {
+      "id": "name_rule",
+      "type": "line",
+      "x1_px": 550,
+      "x2_px": 1542,
+      "y_px": 749,
+      "color": "#c8c8c8",
+      "width_px": 2
+    },
+    {
+      "id": "body",
+      "type": "paragraph",
+      "text": "has successfully completed the Value Added Program in **{course}** conducted at **{university}** from **{date_range}**, in collaboration with **{collaborator}**.",
+      "font": "Poppins",
+      "bold_font": "Poppins-Bold",
+      "font_size_px": 30,
+      "color": "#3a3a3a",
+      "align": "center",
+      "x_px": 1046,
+      "y_px": 840,
+      "max_width_px": 1500,
+      "line_gap_px": 16
+    },
+    {
+      "id": "certificate_id",
+      "type": "text",
+      "text": "Certificate ID: {certificate_id}",
+      "font": "Poppins",
+      "font_size_px": 18,
+      "color": "#808080",
+      "align": "left",
+      "x_px": 100,
+      "y_px": 1380
+    },
+    {
+      "id": "verify_url",
+      "type": "text",
+      "text": "Verify at: {verification_url}",
+      "font": "Poppins",
+      "font_size_px": 18,
+      "color": "#808080",
+      "align": "right",
+      "x_px": 1992,
+      "y_px": 1380
+    }
+  ]
+}

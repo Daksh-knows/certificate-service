@@ -1,0 +1,42 @@
+{
+  "name": "workshop",
+  "background": "../default/background.png",
+  "canvas": { "width_px": 2092, "height_px": 1449, "pdf_width_mm": 297 },
+  "fonts": [
+    { "name": "Poppins", "file": "../default/fonts/Poppins-Regular.ttf" },
+    { "name": "Poppins-Bold", "file": "../default/fonts/Poppins-Bold.ttf" },
+    { "name": "DroidSerif", "file": "../default/fonts/DroidSerif-Regular.ttf" }
+  ],
+  "elements": [
+    {
+      "id": "name", "type": "text", "text": "{student_name}", "transform": "upper",
+      "font": "DroidSerif", "font_size_px": 90, "color": "#1a1a1a",
+      "align": "center", "x_px": 1046, "y_px": 500
+    },
+    {
+      "id": "completed", "type": "text", "text": "successfully completed",
+      "font": "Poppins", "font_size_px": 34, "color": "#3a3a3a",
+      "align": "center", "x_px": 1046, "y_px": 640
+    },
+    {
+      "id": "course", "type": "text", "text": "{course}",
+      "font": "Poppins-Bold", "font_size_px": 50, "color": "#2d8a4e",
+      "align": "center", "x_px": 1046, "y_px": 730
+    },
+    {
+      "id": "organized", "type": "text", "text": "organized by",
+      "font": "Poppins", "font_size_px": 30, "color": "#3a3a3a",
+      "align": "center", "x_px": 1046, "y_px": 830
+    },
+    {
+      "id": "organization", "type": "text", "text": "{organization}",
+      "font": "Poppins-Bold", "font_size_px": 38, "color": "#1a1a1a",
+      "align": "center", "x_px": 1046, "y_px": 900
+    },
+    {
+      "id": "verify_url", "type": "text", "text": "Verify at: {verification_url}",
+      "font": "Poppins", "font_size_px": 18, "color": "#808080",
+      "align": "center", "x_px": 1046, "y_px": 1380
+    }
+  ]
+}

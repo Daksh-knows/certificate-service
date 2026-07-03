@@ -1,0 +1,86 @@
+"""API integration tests using FastAPI's TestClient."""
+
+from __future__ import annotations
+
+import base64
+
+
+def test_health(client):
+    resp = client.get("/health")
+    assert resp.status_code == 200
+    body = resp.json()
+    assert body["status"] == "ok"
+    assert "default" in body["templates"]
+
+
+def test_generate_inline_and_verify(client):
+    payload = {
+        "template": "default",
+        "delivery": "inline",
+        "data": {
+            "student_name": "Alice Johnson",
+            "course": "Generative AI",
+            "university": "Sandip University",
+            "date_range": "13th April 2026 to 18th April 2026",
+            "collaborator": "Sixladders",
+        },
+    }
+    resp = client.post("/generate", json=payload)
+    assert resp.status_code == 200, resp.text
+    body = resp.json()
+    assert body["delivery"] == "inline"
+    assert body["pdf_base64"]
+    assert base64.b64decode(body["pdf_base64"]).startswith(b"%PDF")
+
+    cert_id = body["certificate_id"]
+    v = client.get(f"/verify/{cert_id}")
+    assert v.status_code == 200
+    vbody = v.json()
+    assert vbody["valid"] is True
+    assert vbody["record"]["student_name"] == "Alice Johnson"
+
+
+def test_verify_unknown_id(client):
+    v = client.get("/verify/DOESNOTEXIST")
+    assert v.status_code == 200
+    assert v.json()["valid"] is False
+
+
+def test_unknown_template_returns_400(client):
+    payload = {
+        "template": "nope",
+        "data": {"student_name": "X", "course": "Y"},
+    }
+    resp = client.post("/generate", json=payload)
+    assert resp.status_code == 400
+
+
+def test_bulk_zip_inline(client):
+    payload = {
+        "template": "default",
+        "delivery": "inline",
+        "zip": True,
+        "records": [
+            {"data": {"student_name": "Alice", "course": "GenAI"}},
+            {"data": {"student_name": "Bob", "course": "GenAI"}},
+        ],
+    }
+    resp = client.post("/generate/bulk", json=payload)
+    assert resp.status_code == 200, resp.text
+    body = resp.json()
+    assert body["count"] == 2
+    assert body["zipped"] is True
+    assert base64.b64decode(body["zip_base64"])[:2] == b"PK"  # ZIP magic
+    assert len(body["items"]) == 2
+
+
+def test_custom_vars_flow_through(client):
+    payload = {
+        "template": "workshop",
+        "delivery": "inline",
+        "data": {"student_name": "Carol", "course": "Kubernetes"},
+        "custom_vars": {"organization": "Cloud Native Foundation"},
+    }
+    resp = client.post("/generate", json=payload)
+    assert resp.status_code == 200, resp.text
+    assert resp.json()["pdf_base64"]

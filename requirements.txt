@@ -1,0 +1,18 @@
+# --- Web framework ---
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+pydantic==2.10.4
+pydantic-settings==2.7.1
+python-multipart==0.0.20
+
+# --- Rendering ---
+reportlab==4.2.5
+openpyxl==3.1.5          # optional CSV/XLSX ingestion helpers
+
+# --- Google Cloud (optional at runtime; selected via config) ---
+google-cloud-firestore==2.19.0
+google-cloud-storage==2.19.0
+
+# --- Dev / test ---
+pytest==8.3.4
+httpx==0.28.1
