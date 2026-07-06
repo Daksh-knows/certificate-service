@@ -73,6 +73,12 @@ class Settings(BaseSettings):
     gcp_project: str = ""
     firestore_collection: str = "certificates"
 
+    # --- Google credentials ---
+    # Path to a service-account key JSON. When set, it is exported as
+    # GOOGLE_APPLICATION_CREDENTIALS at startup so the google client libraries
+    # pick it up. Leave empty on Cloud Run (uses the attached service account).
+    google_application_credentials: str = ""
+
     # --- Bulk ---
     max_bulk_records: int = Field(default=500, ge=1, le=10_000)
 
