@@ -102,6 +102,12 @@ def test_bulk_zip_inline(client):
     assert base64.b64decode(body["zip_base64"])[:2] == b"PK"  # ZIP magic
     assert len(body["items"]) == 2
 
+    # Cleanup generated records
+    for item in body["items"]:
+        cid = item["certificate_id"]
+        del_r = client.delete(f"/delete/{cid}")
+        assert del_r.status_code == 200
+
 
 def test_custom_vars_flow_through(client):
     payload = {
@@ -112,4 +118,10 @@ def test_custom_vars_flow_through(client):
     }
     resp = client.post("/generate", json=payload)
     assert resp.status_code == 200, resp.text
-    assert resp.json()["pdf_base64"]
+    body = resp.json()
+    assert body["pdf_base64"]
+
+    # Cleanup generated record
+    cid = body["certificate_id"]
+    del_r = client.delete(f"/delete/{cid}")
+    assert del_r.status_code == 200
