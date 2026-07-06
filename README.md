@@ -81,6 +81,8 @@ pytest -q
 | POST   | `/generate`          | Generate one certificate         |
 | POST   | `/generate/bulk`     | Generate many (optionally ZIP)   |
 | GET    | `/verify/{id}`       | Verification lookup              |
+| GET    | `/download/{id}`     | Direct PDF download (on-the-fly) |
+| DELETE | `/delete/{id}`       | Delete record from database      |
 | GET    | `/health`            | Liveness/readiness (no auth)     |
 
 ### Generate (inline)
@@ -131,6 +133,33 @@ Any field not in the typed `data` block goes in `custom_vars` and becomes a
 ```json
 { "data": {"student_name":"Carol","course":"Kubernetes"},
   "custom_vars": {"organization":"Cloud Native Foundation"} }
+```
+
+### Download
+
+Fetch and download the actual generated PDF document directly as a file attachment. The service retrieves the metadata fields from the verification store and re-renders the exact PDF document on the fly:
+
+```bash
+curl -X GET localhost:8080/download/FF43983CF9AD \
+  -H 'X-API-Key: <key-if-configured>' \
+  -O -J # Downloads 'Certificate_Alice_Johnson.pdf' directly
+```
+
+### Delete
+
+Permanently delete the certificate record from the database (e.g., Firestore):
+
+```bash
+curl -X DELETE localhost:8080/delete/FF43983CF9AD \
+  -H 'X-API-Key: <key-if-configured>'
+```
+
+Response:
+```json
+{
+  "success": true,
+  "message": "Certificate deleted successfully."
+}
 ```
 
 ---

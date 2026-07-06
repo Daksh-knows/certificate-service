@@ -92,6 +92,13 @@ class CertificateService:
                 response.pdf_base64 = base64.b64encode(result.data).decode("ascii")
         return response
 
+    def render_existing(self, record: CertificateRecord) -> tuple[bytes, str]:
+        """Re-render an existing certificate from its stored record."""
+        loaded = self._load_template(record.template)
+        pdf = self._renderer.render(loaded.config, loaded.background, record.fields)
+        filename = f"Certificate_{safe_filename(record.student_name)}.pdf"
+        return pdf, filename
+
     def render_and_record(
         self,
         data: CertificateData,

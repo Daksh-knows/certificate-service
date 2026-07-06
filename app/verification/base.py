@@ -23,3 +23,8 @@ class VerificationRepository(abc.ABC):
     def get(self, certificate_id: str) -> CertificateRecord | None:
         """Return the record for ``certificate_id`` or None if absent."""
         raise NotImplementedError
+
+    @abc.abstractmethod
+    def delete(self, certificate_id: str) -> bool:
+        """Delete the record for ``certificate_id``. Return True if found and deleted, False otherwise."""
+        raise NotImplementedError

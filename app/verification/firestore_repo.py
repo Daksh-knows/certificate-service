@@ -31,3 +31,11 @@ class FirestoreRepository(VerificationRepository):
         if not snapshot.exists:
             return None
         return CertificateRecord.from_storage(snapshot.to_dict())
+
+    def delete(self, certificate_id: str) -> bool:
+        doc_ref = self._client.collection(self._collection).document(certificate_id)
+        snapshot = doc_ref.get()
+        if not snapshot.exists:
+            return False
+        doc_ref.delete()
+        return True

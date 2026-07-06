@@ -39,11 +39,40 @@ def test_generate_inline_and_verify(client):
     assert vbody["valid"] is True
     assert vbody["record"]["student_name"] == "Alice Johnson"
 
+    # Test download endpoint
+    d = client.get(f"/download/{cert_id}")
+    assert d.status_code == 200
+    assert d.headers["content-type"] == "application/pdf"
+    assert "attachment; filename=" in d.headers["content-disposition"]
+    assert d.content.startswith(b"%PDF")
+
+    # Test delete endpoint
+    del_resp = client.delete(f"/delete/{cert_id}")
+    assert del_resp.status_code == 200
+    assert del_resp.json()["success"] is True
+
+    # Verify it is no longer available
+    v2 = client.get(f"/verify/{cert_id}")
+    assert v2.status_code == 200
+    assert v2.json()["valid"] is False
+
 
 def test_verify_unknown_id(client):
     v = client.get("/verify/DOESNOTEXIST")
     assert v.status_code == 200
     assert v.json()["valid"] is False
+
+
+def test_download_unknown_id(client):
+    d = client.get("/download/DOESNOTEXIST")
+    assert d.status_code == 404
+    assert d.json()["detail"] == "Certificate not found."
+
+
+def test_delete_unknown_id(client):
+    r = client.delete("/delete/DOESNOTEXIST")
+    assert r.status_code == 404
+    assert r.json()["detail"] == "Certificate not found."
 
 
 def test_unknown_template_returns_400(client):
