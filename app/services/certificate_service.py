@@ -70,6 +70,7 @@ class CertificateService:
             custom_vars=request.custom_vars,
             template_name=request.template,
             certificate_id=request.certificate_id,
+            custom_background_base64=request.custom_background_base64,
         )
 
         response = GenerateResponse(
@@ -105,6 +106,7 @@ class CertificateService:
         custom_vars: dict[str, str],
         template_name: str | None,
         certificate_id: str | None,
+        custom_background_base64: str | None = None,
     ) -> RenderedCertificate:
         """Render one certificate and persist its verification record.
 
@@ -118,7 +120,16 @@ class CertificateService:
         verification_url = f"{self._settings.verify_base_url}{cert_id}"
 
         context = self._build_context(data, custom_vars, cert_id, verification_url)
-        pdf = self._renderer.render(loaded.config, loaded.background, context)
+
+        # Set custom background if supplied
+        background = loaded.background
+        if custom_background_base64:
+            try:
+                background = base64.b64decode(custom_background_base64)
+            except Exception as exc:
+                raise TemplateError(f"Invalid base64 in custom background: {exc}") from exc
+
+        pdf = self._renderer.render(loaded.config, background, context)
 
         record = CertificateRecord(
             certificate_id=cert_id,

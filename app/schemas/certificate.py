@@ -56,6 +56,10 @@ class GenerateRequest(BaseModel):
         default=None,
         description="Optional caller-supplied id (for idempotency/migration).",
     )
+    custom_background_base64: str | None = Field(
+        default=None,
+        description="Optional base64-encoded custom background image (PNG/JPG) to override template background.",
+    )
 
 
 class GenerateResponse(BaseModel):
@@ -75,6 +79,10 @@ class BulkItem(BaseModel):
     data: CertificateData
     custom_vars: dict[str, str] = Field(default_factory=dict)
     certificate_id: str | None = None
+    custom_background_base64: str | None = Field(
+        default=None,
+        description="Optional base64-encoded custom background image (PNG/JPG) for this specific item.",
+    )
 
 
 class BulkGenerateRequest(BaseModel):

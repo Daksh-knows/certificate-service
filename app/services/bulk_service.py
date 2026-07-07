@@ -41,6 +41,7 @@ class BulkService:
                     custom_vars=item.custom_vars,
                     template_name=request.template,
                     certificate_id=item.certificate_id,
+                    custom_background_base64=item.custom_background_base64,
                 )
             except Exception as exc:  # noqa: BLE001 - isolate per-record failures
                 items.append(BulkItemResult(

@@ -125,3 +125,35 @@ def test_custom_vars_flow_through(client):
     cid = body["certificate_id"]
     del_r = client.delete(f"/delete/{cid}")
     assert del_r.status_code == 200
+
+
+def test_custom_background(client):
+    # 1x1 PNG base64
+    custom_bg = "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII="
+    payload = {
+        "template": "default",
+        "delivery": "inline",
+        "data": {"student_name": "Dave", "course": "React"},
+        "custom_background_base64": custom_bg,
+    }
+    resp = client.post("/generate", json=payload)
+    assert resp.status_code == 200, resp.text
+    body = resp.json()
+    assert body["pdf_base64"]
+
+    # Cleanup
+    cid = body["certificate_id"]
+    del_r = client.delete(f"/delete/{cid}")
+    assert del_r.status_code == 200
+
+
+def test_custom_background_invalid_base64(client):
+    payload = {
+        "template": "default",
+        "delivery": "inline",
+        "data": {"student_name": "Dave", "course": "React"},
+        "custom_background_base64": "!!!INVALID_BASE64!!!",
+    }
+    resp = client.post("/generate", json=payload)
+    assert resp.status_code == 400
+    assert "Invalid base64 in custom background" in resp.json()["detail"]

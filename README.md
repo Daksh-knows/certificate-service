@@ -135,6 +135,24 @@ Any field not in the typed `data` block goes in `custom_vars` and becomes a
   "custom_vars": {"organization":"Cloud Native Foundation"} }
 ```
 
+### Custom Background Image
+
+You can dynamically override the default template background image by sending a base64-encoded image string (`PNG` or `JPG`) in your API request:
+
+```json
+{
+  "template": "default",
+  "delivery": "inline",
+  "data": {
+    "student_name": "Dave Miller",
+    "course": "React"
+  },
+  "custom_background_base64": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQ..."
+}
+```
+
+For bulk requests, you can also override the background for specific individual records by passing `custom_background_base64` inside any `records` array item.
+
 ### Download
 
 Fetch and download the actual generated PDF document directly as a file attachment. The service retrieves the metadata fields from the verification store and re-renders the exact PDF document on the fly:
